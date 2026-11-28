@@ -13,8 +13,9 @@ function escapeHtml(str) {
         .replace(/>/g, '&gt;');
 }
 
-function gradeSelect(selectedGrade = 'O') {
+function gradeSelect(selectedGrade = '') {
     return '<select onchange="onDataChanged()">' +
+        `<option value="" ${selectedGrade ? '' : 'selected'}>Select grade</option>` +
         Object.keys(GRADES).map(g => `<option value="${g}" ${g === selectedGrade ? 'selected' : ''}>${g} — ${GRADES[g]} pts</option>`).join('') +
         '</select>';
 }
@@ -26,7 +27,7 @@ function addCourse(prefix, containerId, initialData = null) {
     row.id = `row-${id}`;
     const nameVal = initialData && initialData.name !== undefined ? escapeHtml(initialData.name) : '';
     const creditsVal = initialData && initialData.credits !== undefined ? initialData.credits : 3;
-    const gradeVal = initialData && initialData.grade ? initialData.grade : 'O';
+    const gradeVal = initialData && initialData.grade ? initialData.grade : '';
 
     row.innerHTML = `
       <input type="text" placeholder="Course name (optional)" value="${nameVal}" oninput="saveAllData()">
@@ -58,7 +59,7 @@ function getCourses(containerId) {
         return {
             name: inputs[0] ? inputs[0].value : '',
             credits: inputs[1] ? (parseFloat(inputs[1].value) || 0) : 0,
-            grade: sel ? sel.value : 'O'
+            grade: sel ? sel.value : ''
         };
     });
 }
